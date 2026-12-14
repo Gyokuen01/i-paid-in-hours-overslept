@@ -16,8 +16,18 @@ ENTRY = (
 )
 
 
+def validate(entry: str) -> str:
+    """Return the entry once it provably fits the 120-character gate."""
+    assert 1 <= len(entry) <= 120, len(entry)
+    assert entry.strip() == entry
+    assert "\n" not in entry
+    twist = entry.rsplit(". ", 1)[-1].rstrip(".")
+    assert len(twist.split()) <= 6, twist
+    return entry
+
+
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 120, len(ENTRY)
+    validate(ENTRY)
     assert ENTRY.strip() == ENTRY
     assert "\n" not in ENTRY
     target = Path("/output/entry.txt")
